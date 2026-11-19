@@ -1,0 +1,20 @@
+{
+  "gui.survivaloptimization.title": "生存优化",
+  "gui.survivaloptimization.blaze_drops": "烈焰人掉落物落在击杀者脚边",
+  "gui.survivaloptimization.blaze_drops.tooltip": "烈焰人掉落的物品与经验生成在击杀它的玩家脚边。",
+  "gui.survivaloptimization.bowl_stack": "碗装食物堆叠",
+  "gui.survivaloptimization.bowl_stack.tooltip": "允许蘑菇煲等碗装食物堆叠。",
+  "gui.survivaloptimization.bowl_stack_size": "碗装食物堆叠上限",
+  "gui.survivaloptimization.bowl_stack_size.tooltip": "碗装食物使用的堆叠上限。",
+  "gui.survivaloptimization.potion_stack": "药水堆叠",
+  "gui.survivaloptimization.potion_stack.tooltip": "允许普通、喷溅与滞留药水堆叠。",
+  "gui.survivaloptimization.potion_stack_size": "普通药水堆叠上限",
+  "gui.survivaloptimization.potion_stack_size.tooltip": "普通药水使用的堆叠上限。",
+  "gui.survivaloptimization.splash_potion_stack_size": "喷溅药水堆叠上限",
+  "gui.survivaloptimization.splash_potion_stack_size.tooltip": "喷溅药水使用的堆叠上限。",
+  "gui.survivaloptimization.lingering_potion_stack_size": "滞留药水堆叠上限",
+  "gui.survivaloptimization.lingering_potion_stack_size.tooltip": "滞留药水使用的堆叠上限。",
+  "gui.survivaloptimization.golden_apple_recipe": "附魔金苹果配方",
+  "gui.survivaloptimization.golden_apple_recipe.tooltip": "恢复旧版的附魔金苹果合成配方。",
+  "modmenu.survivaloptimization.backup": "备用反馈地址"
+}

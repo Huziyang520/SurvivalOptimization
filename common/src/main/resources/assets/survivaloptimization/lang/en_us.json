@@ -1,0 +1,20 @@
+{
+  "gui.survivaloptimization.title": "Survival Optimization",
+  "gui.survivaloptimization.blaze_drops": "Blaze drops at the killer",
+  "gui.survivaloptimization.blaze_drops.tooltip": "Items and experience dropped by a blaze land at the feet of the player who killed it.",
+  "gui.survivaloptimization.bowl_stack": "Bowl food stacking",
+  "gui.survivaloptimization.bowl_stack.tooltip": "Lets bowl food such as mushroom stew stack.",
+  "gui.survivaloptimization.bowl_stack_size": "Bowl food max stack size",
+  "gui.survivaloptimization.bowl_stack_size.tooltip": "Stack limit used for bowl food.",
+  "gui.survivaloptimization.potion_stack": "Potion stacking",
+  "gui.survivaloptimization.potion_stack.tooltip": "Lets normal, splash and lingering potions stack.",
+  "gui.survivaloptimization.potion_stack_size": "Potion max stack size",
+  "gui.survivaloptimization.potion_stack_size.tooltip": "Stack limit used for normal potions.",
+  "gui.survivaloptimization.splash_potion_stack_size": "Splash potion max stack size",
+  "gui.survivaloptimization.splash_potion_stack_size.tooltip": "Stack limit used for splash potions.",
+  "gui.survivaloptimization.lingering_potion_stack_size": "Lingering potion max stack size",
+  "gui.survivaloptimization.lingering_potion_stack_size.tooltip": "Stack limit used for lingering potions.",
+  "gui.survivaloptimization.golden_apple_recipe": "Enchanted golden apple recipe",
+  "gui.survivaloptimization.golden_apple_recipe.tooltip": "Adds the old crafting recipe for the enchanted golden apple.",
+  "modmenu.survivaloptimization.backup": "Backup feedback"
+}
