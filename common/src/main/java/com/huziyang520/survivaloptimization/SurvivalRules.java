@@ -102,6 +102,19 @@ public final class SurvivalRules {
         return "iron_chain".equals(path) || path.endsWith("copper_chain");
     }
 
+    /** Returns the chain craft scaled by the switch, or the very same stack when it does not apply. */
+    public static ItemStack scaleChainResult(ItemStack result) {
+        if (result == null || result.isEmpty() || !isChain(result.getItem())) {
+            return result;
+        }
+        int multiplier = SurvivalOptimizationConfig.chainMultiplier();
+        if (multiplier <= 1) {
+            return result;
+        }
+        int scaled = Math.min(result.getCount() * multiplier, result.getMaxStackSize());
+        return scaled == result.getCount() ? result : result.copyWithCount(scaled);
+    }
+
     // Bowl food is detected through the remainder component so modded stews are covered too.
     private static boolean isBowlFood(ItemStack stack) {
         UseRemainder remainder = stack.get(DataComponents.USE_REMAINDER);
