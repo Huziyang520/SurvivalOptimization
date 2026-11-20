@@ -12,6 +12,8 @@ dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
     implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
     compileOnly(rootProject.files("../../libs/keenlib-${keenlib_version}-fabric-${target_label}.jar"))
+    // Forge Config API Port supplies the config builder on Fabric; it stays an installed-mod dependency.
+    compileOnly(rootProject.files("../../libs/fcap/forgeconfigapiport-fabric-${fcap_version}.jar"))
 }
 
 loom {
