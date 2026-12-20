@@ -39,6 +39,6 @@
         "java": ">=${java_version}"
     },
     "suggests": {
-        "forgeconfigapiport": ">=26.3.1"
+        "forgeconfigapiport": ">=26.4.1"
     }
 }

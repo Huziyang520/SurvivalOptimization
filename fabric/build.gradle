@@ -3,17 +3,17 @@ plugins {
     id 'net.fabricmc.fabric-loom'
 }
 
-sourceSets.main.java.setSrcDirs([rootProject.file('../../common/src/main/java'),
-                                 rootProject.file('../../fabric/src/main/java')])
-sourceSets.main.resources.setSrcDirs([rootProject.file('../../common/src/main/resources'),
-                                      rootProject.file('../../fabric/src/main/resources')])
+sourceSets.main.java.setSrcDirs([rootProject.file('common/src/main/java'),
+                                 rootProject.file('fabric/src/main/java')])
+sourceSets.main.resources.setSrcDirs([rootProject.file('common/src/main/resources'),
+                                      rootProject.file('fabric/src/main/resources')])
 
 dependencies {
     minecraft("com.mojang:minecraft:${minecraft_version}")
     implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
-    compileOnly(rootProject.files("../../libs/keenlib-${keenlib_version}-fabric-${target_label}.jar"))
+    compileOnly(rootProject.files("libs/keenlib-${keenlib_version}-fabric-${target_label}.jar"))
     // Forge Config API Port supplies the config builder on Fabric; it stays an installed-mod dependency.
-    compileOnly(rootProject.files("../../libs/fcap/forgeconfigapiport-fabric-${fcap_version}.jar"))
+    compileOnly(rootProject.files("libs/fcap/forgeconfigapiport-fabric-${fcap_version}.jar"))
 }
 
 loom {

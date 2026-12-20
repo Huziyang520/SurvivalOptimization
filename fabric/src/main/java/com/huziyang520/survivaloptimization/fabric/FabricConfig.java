@@ -2,8 +2,8 @@ package com.huziyang520.survivaloptimization.fabric;
 
 import com.huziyang520.survivaloptimization.Constants;
 import com.huziyang520.survivaloptimization.SurvivalOptimizationConfig;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
