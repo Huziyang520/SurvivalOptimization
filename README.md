@@ -23,19 +23,6 @@ Runs on both Fabric and NeoForge, on the client and on the server.
 - KeenLib (required).
 - Forge Config API Port (required on Fabric).
 
-### Installation
-
-1. Install KeenLib.
-2. On Fabric, install Forge Config API Port.
-3. Put the jar for your loader into the `mods` folder.
-4. Launch the game.
-
-### Links
-
-- Source: [https://github.com/Huziyang520/SurvivalOptimization](https://github.com/Huziyang520/SurvivalOptimization)
-- Issues: [https://github.com/Huziyang520/SurvivalOptimization/issues](https://github.com/Huziyang520/SurvivalOptimization/issues)
-- Backup feedback: [https://issue.mengcai.online/](https://issue.mengcai.online/)
-
 ### License
 
 Source code is released under CC0-1.0. All assets in this repository are self-made and covered by the same license.
@@ -65,19 +52,20 @@ Fabric 与 NeoForge 双端可用，客户端与服务端均可安装。
 - KeenLib（必需）。
 - Forge Config API Port（Fabric 端必需）。
 
-### 安装
-
-1. 安装 KeenLib。
-2. Fabric 端安装 Forge Config API Port。
-3. 把对应加载器的 jar 放进 `mods` 文件夹。
-4. 启动游戏。
-
-### 链接
-
-- 源码：[https://github.com/Huziyang520/SurvivalOptimization](https://github.com/Huziyang520/SurvivalOptimization)
-- 问题反馈：[https://github.com/Huziyang520/SurvivalOptimization/issues](https://github.com/Huziyang520/SurvivalOptimization/issues)
-- 备用反馈地址：[https://issue.mengcai.online/](https://issue.mengcai.online/)
-
 ### 许可证
 
 源码以 CC0-1.0 发布，仓库内全部素材均为自制，同样适用该许可。
+
+---
+
+> ## **Survival Optimization**
+>
+> 🧩 **Prerequisites:** KeenLib, Forge Config API Port (Fabric)
+>
+> 🗂️ **Repository:** [Huziyang520/SurvivalOptimization](https://github.com/Huziyang520/SurvivalOptimization)
+>
+> 🐛 **Issues:** [GitHub Issues](https://github.com/Huziyang520/SurvivalOptimization/issues)
+>
+> 💬 **Backup feedback:** [issue.mengcai.online](https://issue.mengcai.online/)
+>
+> 👤 **Author:** Huziyang520
