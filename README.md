@@ -15,12 +15,14 @@ Runs on both Fabric and NeoForge, on the client and on the server. Installing it
 ### Requirements
 
 * KeenLib (required).
+* Forge Config API Port (required on Fabric).
 
 ### Installation
 
 1. Install KeenLib.
-2. Drop the jar for your loader into `mods/`.
-3. Start the game.
+2. On Fabric, install Forge Config API Port.
+3. Drop the jar for your loader into `mods/`.
+4. Start the game.
 
 ### Links
 
@@ -49,12 +51,14 @@ Fabric 与 NeoForge 双端可用，客户端与服务端均可安装。两端都
 ### 前置
 
 * KeenLib（必需）。
+* Forge Config API Port（Fabric 端必需）。
 
 ### 安装
 
 1. 安装 KeenLib。
-2. 把对应加载器的 jar 放进 `mods/`。
-3. 启动游戏。
+2. Fabric 端安装 Forge Config API Port。
+3. 把对应加载器的 jar 放进 `mods/`。
+4. 启动游戏。
 
 ### 链接
 

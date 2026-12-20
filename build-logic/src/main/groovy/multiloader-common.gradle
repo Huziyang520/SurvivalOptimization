@@ -55,6 +55,7 @@ processResources {
             'minecraft_version_range_fabric': project.findProperty('minecraft_version_range_fabric') ?: '',
             'fabric_version'          : fabric_version,
             'fabric_loader_version'   : fabric_loader_version,
+            'fcap_version'            : project.findProperty('fcap_version') ?: '',
             'mod_name'                : mod_name,
             'mod_author'              : mod_author,
             'mod_id'                  : mod_id,

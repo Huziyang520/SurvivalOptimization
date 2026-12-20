@@ -2,7 +2,9 @@ package com.huziyang520.survivaloptimization;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -14,6 +16,10 @@ public final class SurvivalOptimizationConfig {
 
     public static final String SECTION_DROPS = "drops";
     public static final String SECTION_STACKING = "stacking";
+    public static final String SECTION_FARMING = "farming";
+    public static final String SECTION_PLAYERS = "players";
+    public static final String SECTION_COMPOSTING = "composting";
+    public static final String SECTION_BREEDING = "breeding";
     public static final String SECTION_RECIPES = "recipes";
 
     public static final String BLAZE_DROPS = "blaze_drops_at_killer";
@@ -25,6 +31,14 @@ public final class SurvivalOptimizationConfig {
     public static final String POTION_STACK_SIZE = "potion_stack_size";
     public static final String SPLASH_POTION_STACK_SIZE = "splash_potion_stack_size";
     public static final String LINGERING_POTION_STACK_SIZE = "lingering_potion_stack_size";
+    public static final String EGG_STACK = "egg_stack";
+    public static final String EGG_STACK_SIZE = "egg_stack_size";
+    public static final String FARMLAND_TRAMPLE_PROTECTION = "farmland_trample_protection";
+    public static final String PREVENT_PLAYER_PUSHING_PLAYERS = "prevent_player_pushing_players";
+    public static final String COMPOSTABLE_HEADS = "compostable_heads";
+    public static final String BREEDING_COOLDOWN = "breeding_cooldown";
+    public static final String BREEDING_COOLDOWN_BASE_SECONDS = "breeding_cooldown_base_seconds";
+    public static final String BREEDING_COOLDOWN_OVERRIDES = "breeding_cooldown_overrides";
     public static final String GOLDEN_APPLE_RECIPE = "enchanted_golden_apple_recipe";
     public static final String CHAIN_MULTIPLIER = "chain_result_multiplier";
     public static final String CHAINMAIL_RECIPES = "chainmail_armor_recipes";
@@ -38,6 +52,13 @@ public final class SurvivalOptimizationConfig {
     private static final int POTION_STACK_SIZE_DEFAULT = 16;
     private static final int SPLASH_POTION_STACK_SIZE_DEFAULT = 8;
     private static final int LINGERING_POTION_STACK_SIZE_DEFAULT = 8;
+    private static final boolean EGG_STACK_DEFAULT = true;
+    private static final int EGG_STACK_SIZE_DEFAULT = 64;
+    private static final boolean FARMLAND_TRAMPLE_PROTECTION_DEFAULT = true;
+    private static final boolean PREVENT_PLAYER_PUSHING_PLAYERS_DEFAULT = false;
+    private static final boolean COMPOSTABLE_HEADS_DEFAULT = true;
+    private static final boolean BREEDING_COOLDOWN_DEFAULT = true;
+    private static final int BREEDING_COOLDOWN_BASE_SECONDS_DEFAULT = 180;
     private static final boolean GOLDEN_APPLE_RECIPE_DEFAULT = true;
     private static final int CHAIN_MULTIPLIER_DEFAULT = 2;
     private static final boolean CHAINMAIL_RECIPES_DEFAULT = true;
@@ -46,6 +67,8 @@ public final class SurvivalOptimizationConfig {
     private static final int MAX_SIZE = 64;
     private static final int MIN_MULTIPLIER = 1;
     private static final int MAX_MULTIPLIER = 64;
+    private static final int MIN_COOLDOWN_SECONDS = 0;
+    private static final int MAX_COOLDOWN_SECONDS = 600;
 
     private static final String LABEL_PREFIX = "survivaloptimization.configuration.";
 
@@ -93,6 +116,51 @@ public final class SurvivalOptimizationConfig {
         builder.comment("Stack limit used for lingering potions.");
         VALUES.put(LINGERING_POTION_STACK_SIZE, value(builder.defineInRange(LINGERING_POTION_STACK_SIZE,
                 LINGERING_POTION_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE), LINGERING_POTION_STACK_SIZE_DEFAULT));
+        label(builder, SECTION_STACKING, EGG_STACK);
+        builder.comment("Lets eggs stack.");
+        VALUES.put(EGG_STACK, value(builder.define(EGG_STACK, EGG_STACK_DEFAULT), EGG_STACK_DEFAULT));
+        label(builder, SECTION_STACKING, EGG_STACK_SIZE);
+        builder.comment("Stack limit used for eggs.");
+        VALUES.put(EGG_STACK_SIZE, value(builder.defineInRange(EGG_STACK_SIZE, EGG_STACK_SIZE_DEFAULT,
+                MIN_SIZE, MAX_SIZE), EGG_STACK_SIZE_DEFAULT));
+        builder.pop();
+
+        builder.push(SECTION_FARMING);
+        label(builder, SECTION_FARMING, FARMLAND_TRAMPLE_PROTECTION);
+        builder.comment("Stops players and villagers from trampling farmland.");
+        VALUES.put(FARMLAND_TRAMPLE_PROTECTION, value(builder.define(FARMLAND_TRAMPLE_PROTECTION,
+                FARMLAND_TRAMPLE_PROTECTION_DEFAULT), FARMLAND_TRAMPLE_PROTECTION_DEFAULT));
+        builder.pop();
+
+        builder.push(SECTION_PLAYERS);
+        label(builder, SECTION_PLAYERS, PREVENT_PLAYER_PUSHING_PLAYERS);
+        builder.comment("Stops players from pushing other players. Only applies between players.");
+        VALUES.put(PREVENT_PLAYER_PUSHING_PLAYERS, value(builder.define(PREVENT_PLAYER_PUSHING_PLAYERS,
+                PREVENT_PLAYER_PUSHING_PLAYERS_DEFAULT), PREVENT_PLAYER_PUSHING_PLAYERS_DEFAULT));
+        builder.pop();
+
+        builder.push(SECTION_COMPOSTING);
+        label(builder, SECTION_COMPOSTING, COMPOSTABLE_HEADS);
+        builder.comment("Lets heads be composted. Each head always adds a full layer. Takes effect when the world loads.");
+        VALUES.put(COMPOSTABLE_HEADS, value(builder.define(COMPOSTABLE_HEADS, COMPOSTABLE_HEADS_DEFAULT),
+                COMPOSTABLE_HEADS_DEFAULT));
+        builder.pop();
+
+        builder.push(SECTION_BREEDING);
+        label(builder, SECTION_BREEDING, BREEDING_COOLDOWN);
+        builder.comment("Lets the breeding cooldown be configured. When off, the vanilla five minute cooldown is used.");
+        VALUES.put(BREEDING_COOLDOWN, value(builder.define(BREEDING_COOLDOWN, BREEDING_COOLDOWN_DEFAULT),
+                BREEDING_COOLDOWN_DEFAULT));
+        label(builder, SECTION_BREEDING, BREEDING_COOLDOWN_BASE_SECONDS);
+        builder.comment("Breeding cooldown in seconds for mobs without a per-entity override. 0 disables the cooldown; maximum 600.");
+        VALUES.put(BREEDING_COOLDOWN_BASE_SECONDS, value(builder.defineInRange(BREEDING_COOLDOWN_BASE_SECONDS,
+                BREEDING_COOLDOWN_BASE_SECONDS_DEFAULT, MIN_COOLDOWN_SECONDS, MAX_COOLDOWN_SECONDS),
+                BREEDING_COOLDOWN_BASE_SECONDS_DEFAULT));
+        label(builder, SECTION_BREEDING, BREEDING_COOLDOWN_OVERRIDES);
+        builder.comment("Per-entity breeding cooldown overrides in seconds, written as \"<entity id>=<seconds>\" (for example \"minecraft:cow=120\"). Entries outside 0..600 are clamped.");
+        VALUES.put(BREEDING_COOLDOWN_OVERRIDES, value(
+                builder.<String>defineListAllowEmpty(BREEDING_COOLDOWN_OVERRIDES, List.of(), element -> element instanceof String),
+                List.of()));
         builder.pop();
 
         builder.push(SECTION_RECIPES);
@@ -147,6 +215,49 @@ public final class SurvivalOptimizationConfig {
 
     public static int lingeringPotionStackSize() {
         return number(LINGERING_POTION_STACK_SIZE, LINGERING_POTION_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE);
+    }
+
+    public static boolean eggStack() {
+        return flag(EGG_STACK, EGG_STACK_DEFAULT);
+    }
+
+    public static int eggStackSize() {
+        return number(EGG_STACK_SIZE, EGG_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE);
+    }
+
+    public static boolean farmlandTrampleProtection() {
+        return flag(FARMLAND_TRAMPLE_PROTECTION, FARMLAND_TRAMPLE_PROTECTION_DEFAULT);
+    }
+
+    public static boolean preventPlayerPushingPlayers() {
+        return flag(PREVENT_PLAYER_PUSHING_PLAYERS, PREVENT_PLAYER_PUSHING_PLAYERS_DEFAULT);
+    }
+
+    public static boolean compostableHeads() {
+        return flag(COMPOSTABLE_HEADS, COMPOSTABLE_HEADS_DEFAULT);
+    }
+
+    public static boolean breedingCooldown() {
+        return flag(BREEDING_COOLDOWN, BREEDING_COOLDOWN_DEFAULT);
+    }
+
+    public static int breedingCooldownBaseSeconds() {
+        return number(BREEDING_COOLDOWN_BASE_SECONDS, BREEDING_COOLDOWN_BASE_SECONDS_DEFAULT,
+                MIN_COOLDOWN_SECONDS, MAX_COOLDOWN_SECONDS);
+    }
+
+    public static List<String> breedingCooldownOverrides() {
+        Object raw = read(BREEDING_COOLDOWN_OVERRIDES);
+        if (!(raw instanceof List<?> entries)) {
+            return List.of();
+        }
+        List<String> overrides = new ArrayList<>();
+        for (Object entry : entries) {
+            if (entry instanceof String text) {
+                overrides.add(text);
+            }
+        }
+        return overrides;
     }
 
     public static boolean goldenAppleRecipe() {

@@ -7,8 +7,7 @@ import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Builds the config file through Forge Config API Port. Only reached when that mod is installed,
- * so its types stay out of the always-loaded path.
+ * Builds the config file through Forge Config API Port, the mandatory config backend on Fabric.
  */
 final class FabricConfig {
 
