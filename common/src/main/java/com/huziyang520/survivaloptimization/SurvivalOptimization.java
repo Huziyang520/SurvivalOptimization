@@ -7,10 +7,6 @@ public final class SurvivalOptimization {
     private SurvivalOptimization() {
     }
 
-    /**
-     * Called by both loader entry points after their config file is registered, so the switches are
-     * readable before any rule is installed.
-     */
     public static void init() {
         if (initialized) {
             return;

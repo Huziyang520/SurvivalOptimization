@@ -1,17 +1,12 @@
 package com.huziyang520.survivaloptimization;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.huziyang520.keenlib.config.KeenConfig;
+import com.huziyang520.keenlib.config.KeenConfigApi;
+import com.huziyang520.keenlib.text.KeenText;
+import net.minecraft.network.chat.Component;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.function.Supplier;
 
-/**
- * Builds this mod's own config file. The same builder types come from NeoForge on that loader and
- * from Forge Config API Port on Fabric, so the file layout is identical on both sides.
- */
 public final class SurvivalOptimizationConfig {
 
     public static final String SECTION_DROPS = "drops";
@@ -71,114 +66,107 @@ public final class SurvivalOptimizationConfig {
     private static final int MAX_COOLDOWN_SECONDS = 600;
 
     private static final String LABEL_PREFIX = "survivaloptimization.configuration.";
-
-    private static final Map<String, Supplier<Object>> VALUES = new HashMap<>();
+    private static final KeenConfig FILE = KeenConfig.create(Constants.MOD_ID);
 
     private SurvivalOptimizationConfig() {
     }
 
-    public static ModConfigSpec build() {
-        VALUES.clear();
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+    public static void register() {
+        KeenConfigApi.business(Constants.MOD_ID,
+                        KeenText.trans(LABEL_PREFIX + "title", Constants.MOD_NAME))
+                .category(SECTION_DROPS, section(SECTION_DROPS, "Drops"))
+                .booleanToggle(BLAZE_DROPS, BLAZE_DROPS_DEFAULT,
+                        label(SECTION_DROPS, BLAZE_DROPS, "Blaze drops at the killer"),
+                        tooltip(SECTION_DROPS, BLAZE_DROPS,
+                                "Blazes drop their loot and experience at the feet of the player that killed them."))
+                .booleanToggle(GHAST_DROPS, GHAST_DROPS_DEFAULT,
+                        label(SECTION_DROPS, GHAST_DROPS, "Ghast drops at the killer"),
+                        tooltip(SECTION_DROPS, GHAST_DROPS,
+                                "Ghasts drop their loot and experience at the feet of the player that killed them."))
+                .booleanToggle(PHANTOM_DROPS, PHANTOM_DROPS_DEFAULT,
+                        label(SECTION_DROPS, PHANTOM_DROPS, "Phantom drops at the killer"),
+                        tooltip(SECTION_DROPS, PHANTOM_DROPS,
+                                "Phantoms drop their loot and experience at the feet of the player that killed them."))
 
-        builder.push(SECTION_DROPS);
-        label(builder, SECTION_DROPS, BLAZE_DROPS);
-        builder.comment("Blazes drop their loot and experience at the feet of the player that killed them.");
-        VALUES.put(BLAZE_DROPS, value(builder.define(BLAZE_DROPS, BLAZE_DROPS_DEFAULT), BLAZE_DROPS_DEFAULT));
-        label(builder, SECTION_DROPS, GHAST_DROPS);
-        builder.comment("Ghasts drop their loot and experience at the feet of the player that killed them.");
-        VALUES.put(GHAST_DROPS, value(builder.define(GHAST_DROPS, GHAST_DROPS_DEFAULT), GHAST_DROPS_DEFAULT));
-        label(builder, SECTION_DROPS, PHANTOM_DROPS);
-        builder.comment("Phantoms drop their loot and experience at the feet of the player that killed them.");
-        VALUES.put(PHANTOM_DROPS, value(builder.define(PHANTOM_DROPS, PHANTOM_DROPS_DEFAULT), PHANTOM_DROPS_DEFAULT));
-        builder.pop();
+                .category(SECTION_STACKING, section(SECTION_STACKING, "Stacking"))
+                .booleanToggle(BOWL_STACK, BOWL_STACK_DEFAULT,
+                        label(SECTION_STACKING, BOWL_STACK, "Bowl food stacking"),
+                        tooltip(SECTION_STACKING, BOWL_STACK, "Lets bowl food such as mushroom stew stack."))
+                .intSlider(BOWL_STACK_SIZE, BOWL_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE,
+                        label(SECTION_STACKING, BOWL_STACK_SIZE, "Bowl food max stack size"),
+                        tooltip(SECTION_STACKING, BOWL_STACK_SIZE, "Stack limit used for bowl food."))
+                .booleanToggle(POTION_STACK, POTION_STACK_DEFAULT,
+                        label(SECTION_STACKING, POTION_STACK, "Potion stacking"),
+                        tooltip(SECTION_STACKING, POTION_STACK,
+                                "Lets normal, splash and lingering potions stack."))
+                .intSlider(POTION_STACK_SIZE, POTION_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE,
+                        label(SECTION_STACKING, POTION_STACK_SIZE, "Potion max stack size"),
+                        tooltip(SECTION_STACKING, POTION_STACK_SIZE, "Stack limit used for normal potions."))
+                .intSlider(SPLASH_POTION_STACK_SIZE, SPLASH_POTION_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE,
+                        label(SECTION_STACKING, SPLASH_POTION_STACK_SIZE, "Splash potion max stack size"),
+                        tooltip(SECTION_STACKING, SPLASH_POTION_STACK_SIZE,
+                                "Stack limit used for splash potions."))
+                .intSlider(LINGERING_POTION_STACK_SIZE, LINGERING_POTION_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE,
+                        label(SECTION_STACKING, LINGERING_POTION_STACK_SIZE, "Lingering potion max stack size"),
+                        tooltip(SECTION_STACKING, LINGERING_POTION_STACK_SIZE,
+                                "Stack limit used for lingering potions."))
+                .booleanToggle(EGG_STACK, EGG_STACK_DEFAULT,
+                        label(SECTION_STACKING, EGG_STACK, "Egg stacking"),
+                        tooltip(SECTION_STACKING, EGG_STACK, "Lets eggs stack."))
+                .intSlider(EGG_STACK_SIZE, EGG_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE,
+                        label(SECTION_STACKING, EGG_STACK_SIZE, "Egg max stack size"),
+                        tooltip(SECTION_STACKING, EGG_STACK_SIZE, "Stack limit used for eggs."))
 
-        builder.push(SECTION_STACKING);
-        label(builder, SECTION_STACKING, BOWL_STACK);
-        builder.comment("Lets bowl food such as mushroom stew stack.");
-        VALUES.put(BOWL_STACK, value(builder.define(BOWL_STACK, BOWL_STACK_DEFAULT), BOWL_STACK_DEFAULT));
-        label(builder, SECTION_STACKING, BOWL_STACK_SIZE);
-        builder.comment("Stack limit used for bowl food.");
-        VALUES.put(BOWL_STACK_SIZE, value(builder.defineInRange(BOWL_STACK_SIZE, BOWL_STACK_SIZE_DEFAULT,
-                MIN_SIZE, MAX_SIZE), BOWL_STACK_SIZE_DEFAULT));
-        label(builder, SECTION_STACKING, POTION_STACK);
-        builder.comment("Lets normal, splash and lingering potions stack.");
-        VALUES.put(POTION_STACK, value(builder.define(POTION_STACK, POTION_STACK_DEFAULT), POTION_STACK_DEFAULT));
-        label(builder, SECTION_STACKING, POTION_STACK_SIZE);
-        builder.comment("Stack limit used for normal potions.");
-        VALUES.put(POTION_STACK_SIZE, value(builder.defineInRange(POTION_STACK_SIZE, POTION_STACK_SIZE_DEFAULT,
-                MIN_SIZE, MAX_SIZE), POTION_STACK_SIZE_DEFAULT));
-        label(builder, SECTION_STACKING, SPLASH_POTION_STACK_SIZE);
-        builder.comment("Stack limit used for splash potions.");
-        VALUES.put(SPLASH_POTION_STACK_SIZE, value(builder.defineInRange(SPLASH_POTION_STACK_SIZE,
-                SPLASH_POTION_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE), SPLASH_POTION_STACK_SIZE_DEFAULT));
-        label(builder, SECTION_STACKING, LINGERING_POTION_STACK_SIZE);
-        builder.comment("Stack limit used for lingering potions.");
-        VALUES.put(LINGERING_POTION_STACK_SIZE, value(builder.defineInRange(LINGERING_POTION_STACK_SIZE,
-                LINGERING_POTION_STACK_SIZE_DEFAULT, MIN_SIZE, MAX_SIZE), LINGERING_POTION_STACK_SIZE_DEFAULT));
-        label(builder, SECTION_STACKING, EGG_STACK);
-        builder.comment("Lets eggs stack.");
-        VALUES.put(EGG_STACK, value(builder.define(EGG_STACK, EGG_STACK_DEFAULT), EGG_STACK_DEFAULT));
-        label(builder, SECTION_STACKING, EGG_STACK_SIZE);
-        builder.comment("Stack limit used for eggs.");
-        VALUES.put(EGG_STACK_SIZE, value(builder.defineInRange(EGG_STACK_SIZE, EGG_STACK_SIZE_DEFAULT,
-                MIN_SIZE, MAX_SIZE), EGG_STACK_SIZE_DEFAULT));
-        builder.pop();
+                .category(SECTION_FARMING, section(SECTION_FARMING, "Farming"))
+                .booleanToggle(FARMLAND_TRAMPLE_PROTECTION, FARMLAND_TRAMPLE_PROTECTION_DEFAULT,
+                        label(SECTION_FARMING, FARMLAND_TRAMPLE_PROTECTION, "Farmland trample protection"),
+                        tooltip(SECTION_FARMING, FARMLAND_TRAMPLE_PROTECTION,
+                                "Stops players and villagers from trampling farmland."))
 
-        builder.push(SECTION_FARMING);
-        label(builder, SECTION_FARMING, FARMLAND_TRAMPLE_PROTECTION);
-        builder.comment("Stops players and villagers from trampling farmland.");
-        VALUES.put(FARMLAND_TRAMPLE_PROTECTION, value(builder.define(FARMLAND_TRAMPLE_PROTECTION,
-                FARMLAND_TRAMPLE_PROTECTION_DEFAULT), FARMLAND_TRAMPLE_PROTECTION_DEFAULT));
-        builder.pop();
+                .category(SECTION_PLAYERS, section(SECTION_PLAYERS, "Players"))
+                .booleanToggle(PREVENT_PLAYER_PUSHING_PLAYERS, PREVENT_PLAYER_PUSHING_PLAYERS_DEFAULT,
+                        label(SECTION_PLAYERS, PREVENT_PLAYER_PUSHING_PLAYERS,
+                                "Prevent players pushing players"),
+                        tooltip(SECTION_PLAYERS, PREVENT_PLAYER_PUSHING_PLAYERS,
+                                "Stops players from pushing other players. Only applies between players."))
 
-        builder.push(SECTION_PLAYERS);
-        label(builder, SECTION_PLAYERS, PREVENT_PLAYER_PUSHING_PLAYERS);
-        builder.comment("Stops players from pushing other players. Only applies between players.");
-        VALUES.put(PREVENT_PLAYER_PUSHING_PLAYERS, value(builder.define(PREVENT_PLAYER_PUSHING_PLAYERS,
-                PREVENT_PLAYER_PUSHING_PLAYERS_DEFAULT), PREVENT_PLAYER_PUSHING_PLAYERS_DEFAULT));
-        builder.pop();
+                .category(SECTION_COMPOSTING, section(SECTION_COMPOSTING, "Composting"))
+                .booleanToggle(COMPOSTABLE_HEADS, COMPOSTABLE_HEADS_DEFAULT,
+                        label(SECTION_COMPOSTING, COMPOSTABLE_HEADS, "Compostable heads"),
+                        tooltip(SECTION_COMPOSTING, COMPOSTABLE_HEADS,
+                                "Lets heads be composted. Each head always adds a full layer. Takes effect when the world loads."))
 
-        builder.push(SECTION_COMPOSTING);
-        label(builder, SECTION_COMPOSTING, COMPOSTABLE_HEADS);
-        builder.comment("Lets heads be composted. Each head always adds a full layer. Takes effect when the world loads.");
-        VALUES.put(COMPOSTABLE_HEADS, value(builder.define(COMPOSTABLE_HEADS, COMPOSTABLE_HEADS_DEFAULT),
-                COMPOSTABLE_HEADS_DEFAULT));
-        builder.pop();
+                .category(SECTION_BREEDING, section(SECTION_BREEDING, "Breeding"))
+                .booleanToggle(BREEDING_COOLDOWN, BREEDING_COOLDOWN_DEFAULT,
+                        label(SECTION_BREEDING, BREEDING_COOLDOWN, "Breeding cooldown"),
+                        tooltip(SECTION_BREEDING, BREEDING_COOLDOWN,
+                                "Lets the breeding cooldown be configured. When off, the vanilla five minute cooldown is used."))
+                .intSlider(BREEDING_COOLDOWN_BASE_SECONDS, BREEDING_COOLDOWN_BASE_SECONDS_DEFAULT,
+                        MIN_COOLDOWN_SECONDS, MAX_COOLDOWN_SECONDS,
+                        label(SECTION_BREEDING, BREEDING_COOLDOWN_BASE_SECONDS,
+                                "Breeding cooldown base (seconds)"),
+                        tooltip(SECTION_BREEDING, BREEDING_COOLDOWN_BASE_SECONDS,
+                                "Breeding cooldown in seconds for mobs without a per-entity override. 0 disables the cooldown; maximum 600."))
+                .stringList(BREEDING_COOLDOWN_OVERRIDES, List.of(),
+                        label(SECTION_BREEDING, BREEDING_COOLDOWN_OVERRIDES,
+                                "Breeding cooldown overrides (entity=seconds)"),
+                        tooltip(SECTION_BREEDING, BREEDING_COOLDOWN_OVERRIDES,
+                                "Per-entity breeding cooldown overrides in seconds, written as \"<entity id>=<seconds>\" (for example \"minecraft:cow=120\"). Entries outside 0..600 are clamped."))
 
-        builder.push(SECTION_BREEDING);
-        label(builder, SECTION_BREEDING, BREEDING_COOLDOWN);
-        builder.comment("Lets the breeding cooldown be configured. When off, the vanilla five minute cooldown is used.");
-        VALUES.put(BREEDING_COOLDOWN, value(builder.define(BREEDING_COOLDOWN, BREEDING_COOLDOWN_DEFAULT),
-                BREEDING_COOLDOWN_DEFAULT));
-        label(builder, SECTION_BREEDING, BREEDING_COOLDOWN_BASE_SECONDS);
-        builder.comment("Breeding cooldown in seconds for mobs without a per-entity override. 0 disables the cooldown; maximum 600.");
-        VALUES.put(BREEDING_COOLDOWN_BASE_SECONDS, value(builder.defineInRange(BREEDING_COOLDOWN_BASE_SECONDS,
-                BREEDING_COOLDOWN_BASE_SECONDS_DEFAULT, MIN_COOLDOWN_SECONDS, MAX_COOLDOWN_SECONDS),
-                BREEDING_COOLDOWN_BASE_SECONDS_DEFAULT));
-        label(builder, SECTION_BREEDING, BREEDING_COOLDOWN_OVERRIDES);
-        builder.comment("Per-entity breeding cooldown overrides in seconds, written as \"<entity id>=<seconds>\" (for example \"minecraft:cow=120\"). Entries outside 0..600 are clamped.");
-        VALUES.put(BREEDING_COOLDOWN_OVERRIDES, value(
-                builder.<String>defineListAllowEmpty(BREEDING_COOLDOWN_OVERRIDES, List.of(), element -> element instanceof String),
-                List.of()));
-        builder.pop();
-
-        builder.push(SECTION_RECIPES);
-        label(builder, SECTION_RECIPES, GOLDEN_APPLE_RECIPE);
-        builder.comment("Adds the old crafting recipe for the enchanted golden apple.");
-        VALUES.put(GOLDEN_APPLE_RECIPE, value(builder.define(GOLDEN_APPLE_RECIPE, GOLDEN_APPLE_RECIPE_DEFAULT),
-                GOLDEN_APPLE_RECIPE_DEFAULT));
-        label(builder, SECTION_RECIPES, CHAIN_MULTIPLIER);
-        builder.comment("Items produced by the iron chain and copper chain recipes. Counts above the stack size are capped when crafting.");
-        VALUES.put(CHAIN_MULTIPLIER, value(builder.defineInRange(CHAIN_MULTIPLIER, CHAIN_MULTIPLIER_DEFAULT,
-                MIN_MULTIPLIER, MAX_MULTIPLIER), CHAIN_MULTIPLIER_DEFAULT));
-        label(builder, SECTION_RECIPES, CHAINMAIL_RECIPES);
-        builder.comment("Adds chainmail armour recipes that use iron chains.");
-        VALUES.put(CHAINMAIL_RECIPES, value(builder.define(CHAINMAIL_RECIPES, CHAINMAIL_RECIPES_DEFAULT),
-                CHAINMAIL_RECIPES_DEFAULT));
-        builder.pop();
-
-        return builder.build();
+                .category(SECTION_RECIPES, section(SECTION_RECIPES, "Recipes"))
+                .booleanToggle(GOLDEN_APPLE_RECIPE, GOLDEN_APPLE_RECIPE_DEFAULT,
+                        label(SECTION_RECIPES, GOLDEN_APPLE_RECIPE, "Enchanted golden apple recipe"),
+                        tooltip(SECTION_RECIPES, GOLDEN_APPLE_RECIPE,
+                                "Adds the old crafting recipe for the enchanted golden apple."))
+                .intSlider(CHAIN_MULTIPLIER, CHAIN_MULTIPLIER_DEFAULT, MIN_MULTIPLIER, MAX_MULTIPLIER,
+                        label(SECTION_RECIPES, CHAIN_MULTIPLIER, "Chain recipe result multiplier"),
+                        tooltip(SECTION_RECIPES, CHAIN_MULTIPLIER,
+                                "Items produced by the iron chain and copper chain recipes. Counts above the stack size are capped when crafting."))
+                .booleanToggle(CHAINMAIL_RECIPES, CHAINMAIL_RECIPES_DEFAULT,
+                        label(SECTION_RECIPES, CHAINMAIL_RECIPES, "Chainmail armour recipes"),
+                        tooltip(SECTION_RECIPES, CHAINMAIL_RECIPES,
+                                "Adds chainmail armour recipes that use iron chains."))
+                .submit();
     }
 
     public static boolean blazeDrops() {
@@ -247,17 +235,7 @@ public final class SurvivalOptimizationConfig {
     }
 
     public static List<String> breedingCooldownOverrides() {
-        Object raw = read(BREEDING_COOLDOWN_OVERRIDES);
-        if (!(raw instanceof List<?> entries)) {
-            return List.of();
-        }
-        List<String> overrides = new ArrayList<>();
-        for (Object entry : entries) {
-            if (entry instanceof String text) {
-                overrides.add(text);
-            }
-        }
-        return overrides;
+        return FILE.getStringList(BREEDING_COOLDOWN_OVERRIDES, List.of());
     }
 
     public static boolean goldenAppleRecipe() {
@@ -272,42 +250,24 @@ public final class SurvivalOptimizationConfig {
         return flag(CHAINMAIL_RECIPES, CHAINMAIL_RECIPES_DEFAULT);
     }
 
-    private static void label(ModConfigSpec.Builder builder, String section, String key) {
-        builder.translation(LABEL_PREFIX + section + "." + key);
+    private static Component section(String section, String fallback) {
+        return KeenText.trans(LABEL_PREFIX + section, fallback);
     }
 
-    // A value only answers after the config is loaded; until then the caller sees the default.
-    private static Supplier<Object> value(ModConfigSpec.ConfigValue<?> configValue, Object fallback) {
-        return () -> {
-            try {
-                return configValue.get();
-            } catch (IllegalStateException notLoaded) {
-                return fallback;
-            }
-        };
+    private static Component label(String section, String key, String fallback) {
+        return KeenText.trans(LABEL_PREFIX + section + "." + key, fallback);
     }
 
-    private static Object read(String key) {
-        Supplier<Object> supplier = VALUES.get(key);
-        if (supplier == null) {
-            return null;
-        }
-        try {
-            return supplier.get();
-        } catch (Throwable unavailable) {
-            return null;
-        }
+    private static Component tooltip(String section, String key, String fallback) {
+        return KeenText.trans(LABEL_PREFIX + section + "." + key + ".tooltip", fallback);
     }
 
     private static boolean flag(String key, boolean fallback) {
-        Object raw = read(key);
-        return raw instanceof Boolean value ? value : fallback;
+        return FILE.getBoolean(key, fallback);
     }
 
-    // A hand-edited file can hold values outside the intended range.
     private static int number(String key, int fallback, int min, int max) {
-        Object raw = read(key);
-        int value = raw instanceof Number number ? number.intValue() : fallback;
+        int value = FILE.getInt(key, fallback);
         return Math.max(min, Math.min(max, value));
     }
 }

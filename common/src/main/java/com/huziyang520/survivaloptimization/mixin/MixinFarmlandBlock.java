@@ -13,9 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Stops configured mobs from turning farmland back into dirt.
- */
 @Mixin(FarmlandBlock.class)
 public abstract class MixinFarmlandBlock {
 

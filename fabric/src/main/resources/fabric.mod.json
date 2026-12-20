@@ -17,9 +17,6 @@
     "entrypoints": {
         "main": [
             "com.huziyang520.survivaloptimization.fabric.SurvivalOptimizationFabric"
-        ],
-        "client": [
-            "com.huziyang520.survivaloptimization.fabric.SurvivalOptimizationFabricClient"
         ]
     },
     "mixins": [

@@ -16,15 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Scales the iron chain and copper chain recipes. Crafting reads the count from assemble, while the
- * recipe book, the crafting table preview and recipe viewers read it from display, so both are scaled.
- */
 @Mixin(ShapedRecipe.class)
 public class MixinShapedRecipe {
 
-    // ShapedRecipe carries two assemble overloads (the typed one and the interface bridge), so the
-    // descriptor is spelled out instead of leaving Mixin to pick.
     @Inject(method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;)Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN"), cancellable = true)
     private void survivaloptimization$scaleChainResult(CraftingInput input, CallbackInfoReturnable<ItemStack> cir) {

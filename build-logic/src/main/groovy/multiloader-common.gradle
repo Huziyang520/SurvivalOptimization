@@ -7,7 +7,6 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-// archivesName already carries the version, so Gradle must not append it again
 tasks.withType(AbstractArchiveTask).configureEach {
     archiveVersion = ""
 }
